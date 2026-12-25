@@ -1,0 +1,43 @@
+==============================================================================
+TRAINED DIALOGUES (greedy decoding)
+==============================================================================
+ 1. OK    user: 'hi'                     model: 'hello!'                 gold: 'hello!'
+ 2. OK    user: 'hello'                  model: 'hi there!'              gold: 'hi there!'
+ 3. OK    user: 'hey'                    model: 'good morning!'          gold: 'good morning!'
+ 4. OK    user: 'good morning'           model: 'hello!'                 gold: 'hello!'
+ 5. OK    user: 'how are you?'           model: 'i am fine, thanks!'     gold: 'i am fine, thanks!'
+ 6. OK    user: 'how are you doing?'     model: 'i am doing well!'       gold: 'i am doing well!'
+ 7. OK    user: 'how is it going?'       model: 'i am good, thanks!'     gold: 'i am good, thanks!'
+ 8. OK    user: 'what is up?'            model: 'i am fine, thanks!'     gold: 'i am fine, thanks!'
+ 9. OK    user: 'what is your name?'     model: 'my name is tiny.'       gold: 'my name is tiny.'
+10. OK    user: 'who are you?'           model: 'i am a tiny llm.'       gold: 'i am a tiny llm.'
+11. OK    user: 'what are you?'          model: 'i am tiny.'             gold: 'i am tiny.'
+12. OK    user: "what's your name?"      model: 'my name is tiny.'       gold: 'my name is tiny.'
+
+exact match: 12/12
+
+==============================================================================
+NEXT-TOKEN PROBABILITIES AFTER <assistant> (they are between 0 and 1 and sum to 1)
+==============================================================================
+  'hi'                 -> 'hello': 0.995   '!': 0.001   'my': 0.001   'there': 0.001   'good': 0.000
+  'how are you?'       -> 'i': 0.997   'am': 0.001   '!': 0.000   'good': 0.000   '.': 0.000
+  'who are you?'       -> 'i': 0.997   'am': 0.001   'my': 0.000   '.': 0.000   'good': 0.000
+
+==============================================================================
+TEMPERATURE SAMPLING (temperature=0.8, top_k=5, 3 samples each)
+==============================================================================
+  'hi'               -> ['hello!', 'hello!', 'hello!']
+  'how are you?'     -> ['i am fine, thanks!', 'i am fine, thanks!', 'i am fine, thanks!']
+  'who are you?'     -> ['i am a tiny llm.', 'i am a tiny llm.', 'i am a tiny llm.']
+
+==============================================================================
+HELD-OUT PROBES (never trained; greedy decoding)
+==============================================================================
+  'hey there'              -> 'good morning!'        (ended=True)   [unseen combination of words the model already knows]
+  'hello there'            -> 'hello!'               (ended=True)   [unseen combination of words the model already knows]
+  'how are you today?'     -> 'i am doing well!'     (ended=True)   ['today' is not in the vocabulary -> <unk>]
+
+==============================================================================
+CHECKPOINT
+==============================================================================
+  parameters: 98,448   trained steps: 100   final loss: 0.0049   train time: 12.6s

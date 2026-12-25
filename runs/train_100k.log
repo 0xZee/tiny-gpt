@@ -1,0 +1,67 @@
+==============================================================================
+DATA + TOKENIZER
+==============================================================================
+dialogues: 12   vocab slots: 48 (used 37)   context: 16
+X shape: (12, 16)   Y shape: (12, 16)   reply targets scored per step: 65
+
+Worked example (position-by-position):
+prompt: 'how are you?'  reply: 'i am fine, thanks!'
+pos     0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15
+x      <user> how are you ? <assistant> i am fine , thanks ! <pad> <pad> <pad> <pad>
+y        -   -   -   -   - i am fine , thanks ! <end>   -   -   -   -
+mask    0  0  0  0  0  1  1  1  1  1  1  1  0  0  0  0
+
+==============================================================================
+MODEL
+==============================================================================
+config: L=3, D=64, heads=4, mlp=112, V=48, T=16
+  token embedding (tied with output head)        3,072
+  position embedding                             1,024
+  final LayerNorm                                  128
+    per block: attention (Q,K,V,O)              16,640
+    per block: MLP                              14,512
+    per block: 2 LayerNorms                        256
+  total (3 blocks)                              98,448
+
+PARAMETER VALUES BEFORE TRAINING
+  group                            count      min      max     mean      std  in [0,1]      <0      >1
+  ----------------------------------------------------------------------------------------------------
+  ALL PARAMETERS                  98,448   -0.088    1.000    0.005    0.070    51.1%  48.9%   0.0%
+  token embedding (tied)           3,072   -0.070    0.068    0.000    0.020    50.9%  49.1%   0.0%
+  position embedding               1,024   -0.070    0.067    0.000    0.020    51.4%  48.6%   0.0%
+  LayerNorm scales/biases            896    0.000    1.000    0.500    0.500   100.0%   0.0%   0.0%
+  attention (Q,K,V,O)             49,920   -0.088    0.097    0.000    0.020    50.8%  49.2%   0.0%
+  MLP                             43,536   -0.076    0.085   -0.000    0.020    50.5%  49.5%   0.0%
+
+==============================================================================
+TRAINING
+==============================================================================
+optimizer: AdamW(lr=0.003, weight_decay=0.01)   seed: 1337
+step 0 (before any update): loss = 3.9208   (uniform guess over 48 tokens would be ln(48) = 3.8712)
+step     1   loss 3.9208   grad_norm 4.619   elapsed    0.1s
+step     2   loss 3.4600   grad_norm 2.744   elapsed    0.2s
+step     3   loss 3.2676   grad_norm 3.453   elapsed    0.4s
+step     4   loss 3.3255   grad_norm 11.412   elapsed    0.5s
+step     5   loss 2.8785   grad_norm 2.224   elapsed    0.6s
+step   100   loss 0.0049   grad_norm 0.012   elapsed   11.4s
+step   100   [eval] greedy exact match on 12 dialogues: 12/12
+early stop at step 100: all 12/12 replies exact-match and loss 0.0049 < 0.02
+
+PARAMETER VALUES AFTER TRAINING
+  group                            count      min      max     mean      std  in [0,1]      <0      >1
+  ----------------------------------------------------------------------------------------------------
+  ALL PARAMETERS                  98,448   -0.212    1.181    0.005    0.078    49.8%  50.0%   0.3%
+  token embedding (tied)           3,072   -0.212    0.226   -0.001    0.097    49.8%  50.2%   0.0%
+  position embedding               1,024   -0.097    0.102    0.001    0.027    51.3%  48.7%   0.0%
+  LayerNorm scales/biases            896   -0.174    1.181    0.513    0.515    46.7%  24.1%  29.2%
+  attention (Q,K,V,O)             49,920   -0.135    0.157    0.000    0.032    49.7%  50.3%   0.0%
+  MLP                             43,536   -0.137    0.145   -0.000    0.033    49.8%  50.2%   0.0%
+
+==============================================================================
+RESULT
+==============================================================================
+steps run: 100   stopped early: True   final loss: 0.00487
+wall time: 12.6s   per step: 125.88 ms
+greedy exact match on training dialogues: 12/12
+saved checkpoint: ~/tiny-gpt/checkpoints/tinygpt_100k.pt
+saved history:    ~/tiny-gpt/runs/train_history_100k.json
