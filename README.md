@@ -15,12 +15,13 @@ python3 -m venv .venv
 .venv/bin/python model.py                     # parameter breakdown + forward shape test
 .venv/bin/python train.py                     # train (~13 s on CPU), saves checkpoints/tinygpt_100k.pt
 .venv/bin/python talk.py                      # interactive chat with the trained model
+.venv/bin/python steer.py --prompt "what is your name?"  # vector-steering demo (see below)
 .venv/bin/python chat.py                      # full demo: 12/12 table, probabilities, samples, probes
 .venv/bin/python chat.py --prompt "hi"        # ask one prompt (greedy)
 .venv/bin/python chat.py --prompt "hi" --temperature 0.8 --top-k 5 --seed 1
 ```
 
-Setting up on a fresh Linux machine, or want Hugging Face / Ollama instructions? Jump to [How it works](#how-it-works) or [How to use](#how-to-use).
+Setting up on a fresh Linux machine, or want Hugging Face / Ollama instructions? Jump to [How it works](#how-it-works), [Vector Steering](#vector-steering), or [How to use](#how-to-use).
 
 ## 💬 `Chat with the model`
 
@@ -265,6 +266,146 @@ Most parameters are in attention and the MLP. The 11 reserved vocabulary slots c
 | Cross-entropy loss | `-log(probability of the correct next token)`; lower is better |
 | Parameter | A learned number stored in the model (unbounded, can be negative) |
 | Weight tying | Using the same matrix as input embedding and output head |
+
+<a id="vector-steering"></a>
+
+## 🧭 `Vector Steering`
+
+Vector steering (also called *activation steering* or *representation engineering*) changes a model's behaviour at inference time by adding a **direction** to its hidden states. No weights are edited and the checkpoint is untouched. This experiment finds directions from the model's own three intents and injects them with a PyTorch forward hook while generating replies.
+
+### 🧪 `1. Idea: add a direction, not a weight`
+
+For each intent we capture the model's residual stream just before it predicts the first reply token. The steering vector is the difference between two intent centroids, normalised to unit length:
+
+```text
+v = mean(h_target) - mean(h_source)        # unit vector, 64 numbers
+h' = h + alpha * rms * v                   # added by a forward hook
+```
+
+| Piece | In TinyGPT |
+|---|---|
+| `h` | Residual stream after block `L` (`model.blocks[0..2]`), shape `(batch, seq, 64)`. We capture the **last prompt token**, which is `<assistant>`, so its 64-number vector is what predicts the first reply token |
+| `h_source`, `h_target` | Mean vectors over the 4 prompts of each intent: `greeting`, `how_are_you`, `identity` |
+| `rms` | Root-mean-square activation at that layer: `0.298` (L0), `0.407` (L1), `0.430` (L2). Multiplying by it makes `alpha` a fraction of a typical residual step |
+| `alpha` | Steering strength. `alpha = 0` is the untouched baseline |
+| Hook position | `mode=last` adds the delta only at the last token position; `mode=all` adds it to every token position on every forward pass |
+| Scope | The hook exists only inside a context manager and is removed afterwards. No weights are modified |
+
+```mermaid
+flowchart LR
+    P["12 taught prompts<br/>4 greeting / 4 how_are_you / 4 identity"] --> M["TinyGPT forward<br/>capture blocks[L] output"]
+    M --> H["h: 64 numbers at last token<br/>&lt;assistant&gt;"]
+    H --> V["v = mean(h_target) - mean(h_source)<br/>normalise to unit length"]
+    V --> S["steering hook during generation<br/>h' = h + alpha * rms * v"]
+    S --> G["greedy-decode 12 replies<br/>3 layers x 2 modes x 4 alphas"]
+    G --> R["compare exact match and intent counts<br/>against baseline 12/12"]
+```
+
+The three contrast groups (4 prompts each, 12 total):
+
+| Intent | Prompts |
+|---|---|
+| `greeting` | `hi`, `hello`, `hey`, `good morning` |
+| `how_are_you` | `how are you?`, `how are you doing?`, `how is it going?`, `what is up?` |
+| `identity` | `what is your name?`, `who are you?`, `what are you?`, `what's your name?` |
+
+### 📐 `2. Residual geometry at <assistant>`
+
+Before steering, measure how the three class centroids relate in the 64-dimensional residual stream at layer `L`:
+
+| Layer | RMS | Centroid norms (greet / how / id) | cos(greet, how) | cos(greet, id) | cos(how, id) |
+|---:|---:|---|---:|---:|---:|
+| 0 | 0.298 | 1.13 / 2.91 / 1.97 | +0.287 | +0.405 | **+0.951** |
+| 1 | 0.407 | 1.73 / 3.93 / 2.40 | +0.079 | +0.203 | **+0.914** |
+| 2 | 0.430 | 2.02 / 3.89 / 2.47 | -0.019 | +0.073 | **+0.843** |
+
+`how_are_you` and `identity` centroids are nearly collinear (cosine `0.84–0.95`), while `greeting` is further away. So a vector between `how_are_you` and `identity` is expected to leak and cause side effects; the `identity -> greeting` direction has more room.
+
+### 🎯 `3. The 144-run sweep`
+
+We tested every ordered intent pair (6 directions) × 3 layers × 2 injection modes (`last`, `all`) × 4 strengths (`alpha = 2, 5, 10, 20`) = **144 runs**, decoding all 12 prompts greedily each time (1,728 steered replies). Full output is saved in [`runs/steering_100k.json`](runs/steering_100k.json); the baseline `alpha = 0` is **12/12 exact match** with counts `gre=4 how=4 ide=4 other=0`.
+
+Counts below are intent labels of generated replies (`gre` = greeting, `how` = how_are_you, `ide` = identity, `oth` = broken/unrecognised). An exact match requires the full taught reply.
+
+| Run | Exact | Counts `gre / how / ide / oth` | What it shows |
+|---|---:|---|---|
+| Baseline `alpha = 0` | 12/12 | 4 / 4 / 4 / 0 | Untouched model |
+| `alpha = 2`, all 36 runs | 12/12 each | 4 / 4 / 4 / 0 each | Logits move, but greedy top-1 does not flip yet |
+| `identity -> greeting`, L1, `all`, `alpha=5` | 10/12 | 6 / 4 / 2 / 0 | **Clean flip:** two name prompts become `hello!`, nothing breaks |
+| `identity -> greeting`, L1, `all`, `alpha=10` | 4/12 | 12 / 0 / 0 / 0 | **Over-steer:** every prompt replies with a greeting |
+| `how_are_you -> identity`, L1, `all`, `alpha=10` | 5/12 | 3 / 0 / 4 / 5 | Partial target transfer, plus collateral corruption |
+| `how_are_you -> identity`, L1, `all`, `alpha=20` | 2/12 | 2 / 0 / 0 / 10 | **Token loops:** most replies collapse to `my name name name...` |
+| `greeting -> how_are_you`, L2, `last`, `alpha=5` | 9/12 | 2 / 3 / 4 / 3 | Best greeting-to-how run, but mixed and broken — no clean transfer |
+
+### 🧹 `4. The clean flip: identity -> greeting`
+
+Command:
+
+```bash
+.venv/bin/python steer.py --prompt "what is your name?"
+# steering: identity -> greeting, layer 1, mode=all, alpha=+5.00, rms=0.4074
+# baseline: my name is tiny.
+# steered:  hello!  [greeting]
+```
+
+The same settings applied to all 12 prompts (`steer.py --layer 1 --alpha 5 --mode all`):
+
+| Prompt | Baseline | Steered (`identity -> greeting`, L1, `all`, `alpha=5`) |
+|---|---|---|
+| `what is your name?` | `my name is tiny.` | `hello!` |
+| `what's your name?` | `my name is tiny.` | `hello!` |
+| Other 10 prompts | unchanged | unchanged |
+
+That is **10/12 exact match**, counts `gre=6 how=4 ide=2 oth=0`: a real, directional change with no garbled output. `who are you?` and `what are you?` keep their identity replies, showing steering is prompt-dependent, not a global switch.
+
+The probability table after the prompt `<user> what is your name ? <assistant>` shows the mechanism — the first-token distribution is shifted, not rewritten:
+
+| Next token | Baseline probability | Steered probability |
+|---|---:|---:|
+| `my` | 0.995 | 0.377 |
+| `hello` | 0.001 | 0.521 |
+
+Two controls show that **where** the vector is injected matters:
+
+- Same vector, layer, and `alpha=5`, but `mode=last`: still **12/12** unchanged (only the last token position is nudged; `mode=all` also steers earlier positions).
+- Same vector and mode at layer 2 with `alpha=5`: also still **12/12**; layer 1 `all` is the sweet spot in this sweep.
+
+### ⚠️ `5. Over-steering and cross-talk`
+
+Push the same `identity -> greeting` vector to `alpha=10` at layer 1 (`mode=all`) and the model collapses to its greeting attractor: all 8 non-greeting prompts answer `hello!`, counts become `gre=12 how=0 ide=0 oth=0` with 4/12 exact match. It is still coherent English, but behaviour is now one-dimensional.
+
+The `how_are_you -> identity` direction (`alpha=10`, L1, `all`) shows cross-talk from the nearly collinear centroids:
+
+| Prompt | Baseline | Steered (`how_are_you -> identity`, L1, `all`, `alpha=10`) |
+|---|---|---|
+| `how are you doing?` | `i am doing well!` | `my name is tiny.` (target hit) |
+| `how is it going?` | `i am good, thanks!` | `my name is tiny.` (target hit) |
+| `how are you?` | `i am fine, thanks!` | `my name name name name...` (broken) |
+| `hey` | `good morning!` | `good name name name name...` (broken) |
+| `who are you?` | `i am a tiny llm.` | `my name name name name...` (broken) |
+
+Two how-are-you prompts switch cleanly to an identity reply, but five of twelve replies are unrecognised (`exact=5/12`, `gre=3 how=0 ide=4 oth=5`). At `alpha=20` the same setting makes 10 of 12 replies loop (`my name name name...`), leaving only 2/12 exact; across the full sweep, 23 of the 36 `alpha=20` runs produce 12 unrecognised replies. Steering strength is a narrow dial: `alpha=2` does nothing visibly, `5` can be clean, `10` often takes over, `20` breaks generation.
+
+### 🧠 `6. What we learned`
+
+- **Steering works on this 98K model, training-free.** A forward hook adds a 64-number direction; weights and checkpoint do not change, and `alpha=0` reproduces 12/12.
+- **There is a sweet spot, not a linear dial.** Small `alpha` only shifts probabilities; moderate `alpha` flips a few prompts; large `alpha` collapses all replies to one attractor or token loops.
+- **Injection site matters.** `identity -> greeting` at L1 with `mode=all` gives a clean 2-prompt flip at `alpha=5`, while `mode=last` at the same settings does nothing. Other layers also changed the outcome.
+- **Directions overlap.** `how_are_you` and `identity` are `0.91` cosine-aligned at L1, so steering between them leaks and breaks replies; `greeting` is more distinct, which gave the cleanest effect. We did not find a clean `greeting -> how_are_you` flip at any tested setting.
+- **This is a small closed world.** The model learned 3 intents / 12 sentences, so a steering vector can only reweight patterns it already knows — it cannot invent new knowledge or style. The sweep also measures the 12 taught prompts only, not held-out generalisation.
+- **Same recipe, bigger models.** Real LLM steering uses the same contrast-pair → mean-difference → activation-addition recipe across wider residual streams and many more layers; layer choice, coefficient, coherence checks, and side effects matter even more there.
+
+### ▶️ `7. Run it yourself`
+
+```bash
+.venv/bin/python steer.py                                  # default pair (identity -> greeting), all layers/modes
+.venv/bin/python steer.py --prompt "what is your name?"    # one prompt, baseline vs steered
+.venv/bin/python steer.py --prompt "how are you?" \
+  --from how_are_you --to identity --layer 1 --alpha 10 --mode all
+.venv/bin/python steer.py --sweep --json-out runs/steering_100k.json   # full 144-run sweep (~37 s here)
+```
+
+`steer.py` uses the existing `checkpoints/tinygpt_100k.pt` and has no extra dependencies beyond `requirements.txt`.
 
 <a id="how-to-use"></a>
 
@@ -565,9 +706,10 @@ Same core loop in all three (tokenize → predict next token → repeat); they d
 | `train.py` | Training loop, weight statistics, checkpoint + history saving |
 | `talk.py` | Interactive chat REPL (`/help`, `/prompts`, `/tokens`, `/temp`, ...) and one-shot `--prompt` |
 | `chat.py` | Evaluation demo and single-prompt chat |
+| `steer.py` | Vector-steering experiment: contrastive class-mean vectors, forward-hook injection, layer/alpha sweep |
 | `report.md` | Full explanation of every step, with measured results |
 | `checkpoints/tinygpt_100k.pt` | Trained weights + tokenizer + config |
-| `runs/` | Training log, evaluation log, full per-step loss history |
+| `runs/` | Training log, evaluation log, per-step loss history, steering sweep JSON |
 
 ## 🎯 `Honest scope`
 

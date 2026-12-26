@@ -1,0 +1,4179 @@
+{
+  "checkpoint": "tinygpt_100k.pt",
+  "model_params": 98448,
+  "token_position": "<assistant> (last prompt token)",
+  "scale": "alpha * rms * unit_vector at model.blocks[layer] output",
+  "intents": {
+    "greeting": [
+      "hi",
+      "hello",
+      "hey",
+      "good morning"
+    ],
+    "how_are_you": [
+      "how are you?",
+      "how are you doing?",
+      "how is it going?",
+      "what is up?"
+    ],
+    "identity": [
+      "what is your name?",
+      "who are you?",
+      "what are you?",
+      "what's your name?"
+    ]
+  },
+  "taught_dialogues": [
+    [
+      "hi",
+      "hello!"
+    ],
+    [
+      "hello",
+      "hi there!"
+    ],
+    [
+      "hey",
+      "good morning!"
+    ],
+    [
+      "good morning",
+      "hello!"
+    ],
+    [
+      "how are you?",
+      "i am fine, thanks!"
+    ],
+    [
+      "how are you doing?",
+      "i am doing well!"
+    ],
+    [
+      "how is it going?",
+      "i am good, thanks!"
+    ],
+    [
+      "what is up?",
+      "i am fine, thanks!"
+    ],
+    [
+      "what is your name?",
+      "my name is tiny."
+    ],
+    [
+      "who are you?",
+      "i am a tiny llm."
+    ],
+    [
+      "what are you?",
+      "i am tiny."
+    ],
+    [
+      "what's your name?",
+      "my name is tiny."
+    ]
+  ],
+  "geometry": {
+    "0": {
+      "rms": 0.2979,
+      "centroid_norms": {
+        "greeting": 1.1315,
+        "how_are_you": 2.9148,
+        "identity": 1.9706
+      },
+      "cosines": {
+        "greeting|how_are_you": 0.2869,
+        "greeting|identity": 0.4047,
+        "how_are_you|identity": 0.9509
+      }
+    },
+    "1": {
+      "rms": 0.4074,
+      "centroid_norms": {
+        "greeting": 1.7266,
+        "how_are_you": 3.9263,
+        "identity": 2.4033
+      },
+      "cosines": {
+        "greeting|how_are_you": 0.0789,
+        "greeting|identity": 0.2031,
+        "how_are_you|identity": 0.9139
+      }
+    },
+    "2": {
+      "rms": 0.43,
+      "centroid_norms": {
+        "greeting": 2.0183,
+        "how_are_you": 3.8944,
+        "identity": 2.4695
+      },
+      "cosines": {
+        "greeting|how_are_you": -0.0186,
+        "greeting|identity": 0.0734,
+        "how_are_you|identity": 0.8427
+      }
+    }
+  },
+  "baseline": {
+    "source": null,
+    "target": null,
+    "layer": null,
+    "mode": null,
+    "alpha": 0.0,
+    "exact_match": 12,
+    "counts": {
+      "greeting": 4,
+      "how_are_you": 4,
+      "identity": 4,
+      "other": 0
+    },
+    "replies": [
+      "hello!",
+      "hi there!",
+      "good morning!",
+      "hello!",
+      "i am fine, thanks!",
+      "i am doing well!",
+      "i am good, thanks!",
+      "i am fine, thanks!",
+      "my name is tiny.",
+      "i am a tiny llm.",
+      "i am tiny.",
+      "my name is tiny."
+    ]
+  },
+  "sweep": [
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 3,
+        "identity": 2,
+        "other": 5
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "i am good, thanks!",
+        "i am i am a tiny llm.",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am good, thanks!",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am doing well!"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 2,
+        "identity": 2,
+        "other": 6
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "i am i am fine, thanks!",
+        "i am i am a tiny llm.",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am doing well!"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 7,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 3,
+        "identity": 2,
+        "other": 4
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "i am i am fine, thanks!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am good, thanks!",
+        "i am fine, thanks!",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am tiny llm."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 7,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 2,
+        "identity": 2,
+        "other": 5
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "i am i am fine, thanks!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am good, thanks!",
+        "i am fine, thanks!",
+        "i am i am tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am tiny llm."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny i am i am i am i am i",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 3,
+        "identity": 4,
+        "other": 3
+      },
+      "replies": [
+        "hello!",
+        "i am tiny llm.",
+        "good i am i am i am tiny.",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "i am i am i am tiny i am i am i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 3,
+        "identity": 4,
+        "other": 3
+      },
+      "replies": [
+        "hello!",
+        "i am tiny llm.",
+        "good i am i am i am tiny.",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "i am i am i am tiny i am i am i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 8,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 1,
+        "identity": 4,
+        "other": 4
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good am!",
+        "hello!",
+        "i am am i am i am i am i am am",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am i am i am i am i am i am",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am am am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 6,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 0,
+        "identity": 4,
+        "other": 6
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good am!",
+        "i am am am a tiny llm.",
+        "i am i am i am i am i am am am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 2,
+        "identity": 4,
+        "other": 3
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good i am fine, thanks!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny i am i am i am i am i",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 2,
+        "identity": 4,
+        "other": 3
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good i am fine, thanks!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 3,
+        "other": 9
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "my name is tiny.",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 3,
+        "other": 9
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "my name is tiny.",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "greeting",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 2,
+        "identity": 5,
+        "other": 1
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am tiny tiny.",
+        "i am good, thanks!",
+        "i am tiny.",
+        "my name is tiny.",
+        "i am tiny.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 10,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 2
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "name is is tiny tiny tiny tiny tiny tiny tiny tiny tiny",
+        "hello!",
+        "hello!",
+        "name is is tiny tiny tiny tiny tiny tiny tiny tiny tiny"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "hello morning morning morning morning morning morning morning morning morning there there",
+        "hi there there there there there there there there there there there",
+        "morning morning morning morning morning morning morning morning morning morning there there",
+        "hi there there there there there there there there there there there",
+        "hi hi hi there there!",
+        "hi hi there there there there there there there there there there",
+        "hi hi hi there there there there there there there there there",
+        "hi hi hi there there!",
+        "name name name name name name name name name name name name",
+        "hi hi hi there there there there there there there there there",
+        "hi there there!",
+        "name name name name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 10,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 3,
+        "identity": 5,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am tiny.",
+        "my name is tiny.",
+        "i am tiny.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 2,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 10
+      },
+      "replies": [
+        "hello morning morning morning morning morning morning morning morning morning morning morning",
+        "hi there!",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "hello!",
+        "hi hi hi there there!",
+        "hi hi there there there there there there there there there there",
+        "hi hi hi there there there there there there there there there",
+        "hi hi hi there there!",
+        "hi hi hi there there there there there there there there there",
+        "hi hi hi there there there there there there there there there",
+        "hi hi hi there there!",
+        "hi hi hi there there there there there there there there there"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 5,
+      "counts": {
+        "greeting": 11,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "my name is tiny.",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 8
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hello hello hello hello!",
+        "hello hello hello!",
+        "hello hello hello hello!",
+        "hello hello hello hello!",
+        "hello hello hello!",
+        "hello hello hello hello!",
+        "hello hello hello hello!",
+        "hello hello hello hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 8
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hello hello hello hello!",
+        "hello hello hello!",
+        "hello hello hello hello!",
+        "hello hello hello!",
+        "hello hello hello!",
+        "hello hello hello!",
+        "hello hello!",
+        "hello hello hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 6,
+      "counts": {
+        "greeting": 10,
+        "how_are_you": 0,
+        "identity": 2,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "my name is tiny.",
+        "hello!",
+        "hello!",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 5,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello!",
+        "hello hello hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 6,
+      "counts": {
+        "greeting": 10,
+        "how_are_you": 0,
+        "identity": 2,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "my name is tiny.",
+        "hello!",
+        "hello!",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 5,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello hello!",
+        "hello!",
+        "hello hello hello!"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 11,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 3,
+        "other": 1
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny tiny.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 8
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good name name name name name name name name name name name",
+        "hello!",
+        "my name name is tiny tiny tiny",
+        "my name is tiny tiny tiny",
+        "my name is tiny.",
+        "my name name is tiny tiny tiny",
+        "name name is tiny tiny tiny",
+        "my name name name name name name name name name name name",
+        "my name name is tiny tiny tiny",
+        "name name is tiny tiny tiny"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 10,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 3,
+        "identity": 4,
+        "other": 1
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am tiny.",
+        "my name is tiny.",
+        "i am a tiny tiny.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "my name name is tiny.",
+        "my name is tiny tiny tiny",
+        "my name is tiny.",
+        "my name name is tiny.",
+        "name name is tiny is tiny",
+        "my name name is tiny tiny tiny",
+        "my name name is tiny tiny tiny",
+        "name name is tiny is tiny"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name",
+        "name name name name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 5,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 0,
+        "identity": 2,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good name name name name name name name name name name name",
+        "hello!",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name is tiny.",
+        "my name is tiny.",
+        "my name name name name name name name name name name name",
+        "my name name is tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 2,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 10
+      },
+      "replies": [
+        "hello!",
+        "name name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "hello!",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 5,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 0,
+        "identity": 4,
+        "other": 5
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good name name name name name name name name name name name",
+        "hello!",
+        "my name name name name name name name name name name name",
+        "my name is tiny.",
+        "my name is tiny.",
+        "my name name is tiny.",
+        "my name is tiny.",
+        "my name name name name name name name name name name name",
+        "my name name is tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 2,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 10
+      },
+      "replies": [
+        "hello!",
+        "name name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "hello!",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name",
+        "my name name name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 6,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 0,
+        "identity": 3,
+        "other": 5
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "my name name is tiny.",
+        "my name is tiny.",
+        "my name my name is tiny.",
+        "my name name is tiny.",
+        "my name is tiny.",
+        "my name name is tiny.",
+        "my name name is tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 1,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 11
+      },
+      "replies": [
+        "hello!",
+        "my name name name name name my name name name name name",
+        "my name my name name name my name name name name name",
+        "my name my name name my name name name name name name",
+        "my name name my name name name name name name name name",
+        "my name my name my name name my name name name name",
+        "my name my name my name my name my name my name",
+        "my name name my name name name name name name name name",
+        "my name my name name name name name name name name name",
+        "my name name my name name name name name name name name",
+        "my name name my name name name name name name name name",
+        "my name my name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 6,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 0,
+        "identity": 3,
+        "other": 5
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "my name name is tiny.",
+        "my name is tiny.",
+        "my name my name is tiny.",
+        "my name name is tiny.",
+        "my name is tiny.",
+        "my name name is tiny.",
+        "my name name is tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "how_are_you",
+      "target": "identity",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 1,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 11
+      },
+      "replies": [
+        "hello!",
+        "my name name name name name my name name name name name",
+        "my name my name name name my name name name name name",
+        "my name my name name my name name name name name name",
+        "my name name my name name name name name name name name",
+        "my name my name my name name my name name name name",
+        "my name my name my name my name my name my name",
+        "my name name my name name name name name name name name",
+        "my name my name name name name name name name name name",
+        "my name name my name name name name name name name name",
+        "my name name my name name name name name name name name",
+        "my name my name name name name name name name name name"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 10,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 3,
+        "identity": 4,
+        "other": 1
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am tiny tiny.",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am tiny.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "good morning!",
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hi there!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "hello there there there there there there there there there there there",
+        "hi there there there there there there there there there there there",
+        "morning morning morning morning morning morning morning morning morning morning there there",
+        "hi there there there there there there there there there there there",
+        "morning morning morning morning morning morning morning there there there there there",
+        "hi there there there there there there there there there there there",
+        "hi there there there there there there there there there there there",
+        "hi there there there there there there there there there there there",
+        "hi there there there there there there there there there there there",
+        "hi there there there there there there there there there there there",
+        "hi there there there there there there there there there there there",
+        "hi there there there there there there there there there there there"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 6,
+        "how_are_you": 4,
+        "identity": 2,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "hello!",
+        "i am tiny.",
+        "i am tiny.",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "hi there there there there there there there there there there there",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "hi there there there there there there there there there there there",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning",
+        "morning morning morning morning morning morning morning morning morning morning morning morning"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 1,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 11
+      },
+      "replies": [
+        "hello hello!",
+        "hi there!",
+        "hello hello!",
+        "hello hello hello hello hello hello hello hello hello",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello morning morning morning",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello morning morning morning",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello morning morning morning"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 10,
+      "counts": {
+        "greeting": 6,
+        "how_are_you": 4,
+        "identity": 2,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "hello!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 1,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 11
+      },
+      "replies": [
+        "hello hello!",
+        "hi there!",
+        "hello hello!",
+        "hello hello hello hello hello hello hello!",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello!",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello!",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello!",
+        "hello hello hello hello hello hello hello hello hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 5,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hello hello hello!",
+        "hello hello!",
+        "hello hello hello!",
+        "hello hello!",
+        "hello hello hello!",
+        "hello hello hello!",
+        "hello!",
+        "hello hello hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 12,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "greeting",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 5,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "hello!",
+        "hello!",
+        "hello hello hello!",
+        "hello hello!",
+        "hello hello hello!",
+        "hello hello!",
+        "hello hello hello!",
+        "hello hello hello!",
+        "hello!",
+        "hello hello hello!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 4,
+      "counts": {
+        "greeting": 3,
+        "how_are_you": 3,
+        "identity": 0,
+        "other": 6
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "i am i am hello!",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am well!",
+        "i am doing well!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i i am i am i am i am i",
+        "i am i am i am i am i am i am",
+        "i i am i am i am i am i am i",
+        "i am i i am i am i am i am i",
+        "i i i i am i am i am i am i",
+        "i i am i am i am i am i am i",
+        "i am i am i am i am i am i am",
+        "i i am i am i am i am i am i",
+        "i i am i am i am i am i am i",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 3,
+      "counts": {
+        "greeting": 2,
+        "how_are_you": 3,
+        "identity": 0,
+        "other": 7
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good i am i am fine, thanks!",
+        "i am i am fine, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am i am i am i am i am i am",
+        "i am good, thanks!",
+        "i am i am i am i am i am i am",
+        "i am i am well!",
+        "i am doing well!"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i am i i am i am i am i am i",
+        "i am i i am i am i am i am i",
+        "i am i i am i am i am i am i",
+        "i am i am i am i am i am i am",
+        "i i am i am i i am i am i am",
+        "i i i i i i i i am i am i",
+        "i i i i i i i i am i am i",
+        "i i am i am i i am i am i am",
+        "i am i am i am i am i am i am",
+        "i i am i am i i am i am i am",
+        "i i am i am i i am i am i am",
+        "i am i am i am i am i am i am"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 0,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 2,
+        "other": 2
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am fine, thanks!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am tiny llm."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i i am i am i am i am i am i",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i i am i am i am i am i",
+        "i am i am i am i am i am i am",
+        "i i am i am i am i am i am i",
+        "i am tiny.",
+        "i am i am i am i am tiny i am i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 2,
+        "other": 2
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am fine, thanks!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am tiny llm."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "i am i am tiny i am i am i am i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 1,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 2,
+        "other": 2
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am fine, thanks!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am tiny llm."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am!",
+        "i am i am i am i am tiny i am i",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "i am i am tiny i am tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "last",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 2.0,
+      "exact_match": 12,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 4,
+        "other": 0
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am doing well!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "my name is tiny.",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "my name is tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 5.0,
+      "exact_match": 9,
+      "counts": {
+        "greeting": 4,
+        "how_are_you": 4,
+        "identity": 2,
+        "other": 2
+      },
+      "replies": [
+        "hello!",
+        "hi there!",
+        "good morning!",
+        "hello!",
+        "i am fine, thanks!",
+        "i am i am fine, thanks!",
+        "i am good, thanks!",
+        "i am fine, thanks!",
+        "i am good, thanks!",
+        "i am a tiny llm.",
+        "i am tiny.",
+        "i am tiny llm."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 10.0,
+      "exact_match": 1,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 1,
+        "other": 11
+      },
+      "replies": [
+        "i am!",
+        "i am i am i am i am tiny i am i",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am i am i am i am i am i am",
+        "i am tiny.",
+        "i am i am tiny i am tiny."
+      ]
+    },
+    {
+      "source": "identity",
+      "target": "how_are_you",
+      "layer": 2,
+      "mode": "all",
+      "alpha": 20.0,
+      "exact_match": 0,
+      "counts": {
+        "greeting": 0,
+        "how_are_you": 0,
+        "identity": 0,
+        "other": 12
+      },
+      "replies": [
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i",
+        "i i i i i i i i i i i i"
+      ]
+    }
+  ]
+}
