@@ -1,10 +1,10 @@
-# Tiny GPT — a 100K-parameter LLM trained from scratch
+# 🧠 Tiny GPT — a 100K-parameter LLM trained from scratch
 
 A learning project: a complete LLM pipeline (tokenizer → dataset → tiny GPT → training → generation) built with plain Python and PyTorch CPU. It learns 12 short dialogues covering 3 intents (greetings, how-are-you, name/identity) using a **98,448-parameter** model — and it works.
 
 **Read the full walkthrough and measured results in [`report.md`](report.md).** This README is the visual map; the report is the detailed lesson.
 
-## Quick start
+## 🚀 `Quick start`
 
 ```bash
 python3 -m venv .venv
@@ -20,11 +20,11 @@ python3 -m venv .venv
 .venv/bin/python chat.py --prompt "hi" --temperature 0.8 --top-k 5 --seed 1
 ```
 
-Setting up on a fresh Linux machine, or want Hugging Face / Ollama instructions? Jump to [How to use](#how-to-use).
+Setting up on a fresh Linux machine, or want Hugging Face / Ollama instructions? Jump to [How it works](#how-it-works) or [How to use](#how-to-use).
 
-## Chat with the model
+## 💬 `Chat with the model`
 
-### Interactive: `talk.py`
+### ⌨️ `Interactive: talk.py`
 
 ```bash
 .venv/bin/python talk.py
@@ -58,7 +58,7 @@ Useful commands inside the chat:
 
 The script reminds you when a prompt is not one of the taught dialogues: anything else is pattern-matching.
 
-### One-shot: for scripts, or ask the assistant to run it on your behalf
+### ⚡ `One-shot: for scripts, or ask the assistant to run it on your behalf`
 
 ```bash
 .venv/bin/python talk.py --prompt "who are you?"
@@ -73,7 +73,202 @@ printf "hi\nwhat is your name?\n" | .venv/bin/python talk.py
 
 `chat.py` is still the full evaluation/demo (12-reply table, next-token probabilities, sampling, held-out probes). `talk.py` is the day-to-day chat REPL.
 
-## How to use
+<a id="how-it-works"></a>
+
+## 🧩 `How it works — diagrams`
+
+### 🗺️ `1. The whole pipeline`
+
+```mermaid
+flowchart LR
+    A["corpus.py<br/>12 dialogues"] --> B["tokenizer.py<br/>words and symbols → token ids"]
+    B --> C["dataset.py<br/>x, y and reply mask<br/>(12, 16) tensors"]
+    C --> D["model.py — TinyGPT<br/>98,448 parameters"]
+    D --> E["cross-entropy loss<br/>65 reply tokens per step"]
+    E --> F["backpropagation + AdamW<br/>update every parameter"]
+    F -->|repeat until early stop| D
+    D --> G["checkpoints/tinygpt_100k.pt"]
+    G --> H["talk.py / chat.py<br/>prompt in → reply out"]
+```
+
+Text becomes ids, ids become tensors, the model predicts the next token, loss measures surprise, and the optimizer nudges weights. Generation uses the trained weights to pick tokens one at a time.
+
+### 🏗️ `2. Model architecture (98,448 parameters)`
+
+```mermaid
+flowchart TB
+    X["Input token ids<br/>(batch, 16)"] --> TE["Token embedding<br/>48 × 64 · 3,072 params"]
+    PE["Position embedding<br/>16 × 64 · 1,024 params"] --> ADD(("+"))
+    TE --> ADD
+
+    subgraph BLK["Transformer block (× 3) · 31,408 params each"]
+        direction TB
+        LN1["LayerNorm · 128 params"] --> ATT["Causal multi-head attention<br/>Q, K, V, O · 4 heads × 16 dims<br/>16,640 params"]
+        ATT --> R1(("+"))
+        R1 --> LN2["LayerNorm · 128 params"]
+        LN2 --> MLP["MLP: 64 → 112 → GELU → 64<br/>14,512 params"]
+        MLP --> R2(("+"))
+    end
+
+    ADD --> LN1
+    ADD --> R1
+    R1 --> R2
+    R2 --> LNF["Final LayerNorm · 128 params"]
+    LNF --> HEAD["Output head<br/>hidden × token-embeddingᵀ<br/>no new weights"]
+    TE -.->|tied weights| HEAD
+    HEAD --> LOGITS["Logits<br/>(batch, 16, 48)"]
+    LOGITS --> SOFT["Softmax → next-token probabilities<br/>0 to 1, sum to 1"]
+
+    classDef emb fill:#e0f2fe,stroke:#0284c7,color:#082f49
+    classDef blk fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef out fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class TE,PE emb
+    class ATT,MLP,LN1,LN2,R1,R2 blk
+    class HEAD,LOGITS,SOFT,LNF out
+```
+
+- Every token id picks one row of the **token embedding** table (its vector). A learned **position embedding** is added so word order is known.
+- Each block mixes information **across tokens** (attention) and then transforms it **per token** (MLP). The `+` circles are **residual connections**: the input is added back to the sublayer output, which makes training stable.
+- **Weight tying:** the output head reuses the 48 × 64 token-embedding matrix (`hidden × embeddingᵀ`), so there is no separate output matrix to pay for.
+- One token embedding table serves both as the "dictionary of meanings" at the input and as the set of candidate directions at the output.
+
+### 🔍 `3. Inside attention — how tokens talk to each other`
+
+```mermaid
+flowchart LR
+    X["Token vector x<br/>64 numbers"] --> Q["Q = xWq<br/>what am I looking for?"]
+    X --> K["K = xWk<br/>what do I offer?"]
+    X --> V["V = xWv<br/>what do I pass on?"]
+    Q --> S["scores = QKᵀ / 4<br/>4 heads in parallel"]
+    K --> S
+    S --> M["causal mask<br/>future positions → -∞"]
+    M --> A["softmax → attention weights<br/>0 to 1, each row sums to 1"]
+    A --> O["weights × V<br/>a blend of earlier tokens"]
+    V --> O
+    O --> P["output projection Wo<br/>→ add to residual"]
+```
+
+The **causal mask** is what makes it a language model: position `t` may attend only to positions `0..t`, never to future tokens it is supposed to predict. Multi-head attention just runs this four times in parallel with 16-number subspaces and concatenates the results.
+
+### 🗂️ `4. How training data is built`
+
+```mermaid
+flowchart LR
+    A["Dialogue<br/>&lt;user&gt; hi &lt;assistant&gt; hello ! &lt;end&gt;"] --> B["Token ids<br/>[2, 18, 3, 16, 5, 4]"]
+    B --> C["x = tokens 0..n-2<br/>padded to 16"]
+    B --> D["y = tokens 1..n-1<br/>-100 on prompt and padding"]
+    D --> E["mask = 1 only on reply targets<br/>hello, ! and end"]
+```
+
+Worked example for the shortest dialogue:
+
+| pos | x (input) | y (target) | scored? |
+|---:|---|---|:---:|
+| 0 | `<user>` | `hi` | no |
+| 1 | `hi` | `<assistant>` | no |
+| 2 | `<assistant>` | `hello` | yes |
+| 3 | `hello` | `!` | yes |
+| 4 | `!` | `<end>` | yes |
+| 5–15 | `<pad>` | ignored | no |
+
+Across all 12 dialogues there are **65 scored reply targets** per full batch; the other targets are `-100` and ignored by cross-entropy.
+
+### 🔁 `5. One training step`
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant X as Batch x (12 × 16)
+    participant M as TinyGPT
+    participant L as Loss
+    participant O as AdamW
+    loop Each optimizer step (up to 100)
+        X->>M: forward pass → logits (12, 16, 48)
+        M->>L: cross-entropy on 65 reply tokens
+        L->>M: backward pass → gradients for 98,448 parameters
+        M->>O: gradients
+        O->>M: nudge weights (lr 0.003) to lower the loss
+    end
+    Note over X,O: early stop at step 100: loss 0.0049 and 12/12 exact match
+```
+
+### ✨ `6. How a prompt becomes a reply (generation loop)`
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as You
+    participant C as talk.py / chat.py
+    participant T as Tokenizer
+    participant M as TinyGPT
+    U->>C: how are you?
+    C->>T: wrap in user/assistant markers, tokenize
+    T->>C: ids [2, 19, 11, 35, 8, 3]
+    loop Until the end token or 12 new tokens
+        C->>M: forward(ids)
+        M->>C: logits (48 numbers for the next position)
+        C->>C: softmax → pick one token (greedy or sample)
+        C->>C: append chosen token to ids
+    end
+    C->>T: detokenize reply tokens
+    T->>U: i am fine, thanks!
+```
+
+Greedy decoding always takes the highest-probability token. Temperature sampling divides logits by `temperature` before softmax and samples, which is why high temperature gives more varied — and less reliable — answers.
+
+### 🧮 `7. Where the 98,448 parameters live`
+
+```mermaid
+pie showData
+    title Parameter count by component
+    "Attention (Q, K, V, O)" : 49920
+    "MLP" : 43536
+    "Token embedding (tied)" : 3072
+    "Position embedding" : 1024
+    "LayerNorm" : 896
+```
+
+```text
+P = V·D + T·D + 2D + L·(4D² + 2DM + M + 9D)
+  = 48·64 + 16·64 + 2·64 + 3·(4·64² + 2·64·112 + 112 + 9·64)
+  = 98,448 parameters   (budget 100,000)
+```
+
+Most parameters are in attention and the MLP. The 11 reserved vocabulary slots cost only 704 parameters because the embedding is tied.
+
+### 📐 `Shape cheat-sheet`
+
+| Stage | Shape for the training batch | Meaning |
+|---|---|---|
+| Token ids `x` | `(12, 16)` | 12 dialogues, 16 positions (padded) |
+| Token + position embeddings | `(12, 16, 64)` | one 64-number vector per token |
+| Attention scores (per block) | `(12, 4, 16, 16)` | batch × 4 heads × 16 queries × 16 keys |
+| Attention weights | `(12, 4, 16, 16)` | softmax rows sum to 1, all values 0–1 |
+| Block output | `(12, 16, 64)` | same shape in and out → residuals work |
+| Logits | `(12, 16, 48)` | one score per vocabulary slot |
+| Probabilities | `(12, 16, 48)` | softmax over vocabulary, 0–1 |
+| Loss | scalar | mean over the 65 scored reply targets |
+
+### 📖 `Mini glossary`
+
+| Term | Plain meaning |
+|---|---|
+| Token | A piece of text with an integer id (here: a word or punctuation mark) |
+| Embedding | A learned vector of numbers representing a token |
+| Position embedding | A learned vector added to each token so the model knows where it is |
+| Attention | Mechanism where each token looks at earlier tokens and blends their information |
+| Causal mask | Hides future positions so the model cannot cheat during next-token prediction |
+| Residual connection | Adds a sublayer's input back to its output to help gradients flow |
+| LayerNorm | Normalizes each token's vector, then applies learned scale and shift |
+| Logits | Raw, unbounded scores before softmax |
+| Softmax | Turns logits into probabilities in 0–1 that sum to 1 |
+| Cross-entropy loss | `-log(probability of the correct next token)`; lower is better |
+| Parameter | A learned number stored in the model (unbounded, can be negative) |
+| Weight tying | Using the same matrix as input embedding and output head |
+
+<a id="how-to-use"></a>
+
+## 🛠️ `How to use`
 
 "Running an LLM locally" can mean four different things. Only **A** runs *our* 98K model; **B2** and **C** run real, much larger open models so you can compare.
 
@@ -86,7 +281,7 @@ printf "hi\nwhat is your name?\n" | .venv/bin/python talk.py
 
 > **Why can't our TinyGPT run with Transformers or Ollama?** It is a custom PyTorch `nn.Module` with a custom 48-token word-level tokenizer. `transformers` and Ollama/llama.cpp expect a supported architecture and tokenizer format (safetensors + HF tokenizer, or GGUF). So `AutoModelForCausalLM.from_pretrained("YOUR_USERNAME/tiny-gpt-100k")` and `ollama run` cannot load our checkpoint. Use **A** (or **B1** for sharing it via Hugging Face Hub) for our model, and **B2** / **C** to run real models.
 
-### A. Native: run this 100K model on a Linux computer from scratch
+### 🐧 `A. Native: run this 100K model on a Linux computer from scratch`
 
 No Hugging Face, no Ollama, no Docker, no GPU — just Python, a venv and CPU PyTorch.
 
@@ -164,11 +359,11 @@ curl -L -o checkpoints/tinygpt_100k.pt \
 
 The checkpoint contains its own config and tokenizer; only this repo's Python files are needed to run it. It is still our custom checkpoint, not a Transformers model.
 
-### B. Hugging Face
+### 🤗 `B. Hugging Face`
 
 Two separate workflows: **B1** stores/downloads *our* tiny model on the Hub; **B2** runs a *real* open model with the Hugging Face `transformers` library.
 
-#### B1. Share or download our TinyGPT through the Hugging Face Hub
+#### ☁️ `B1. Share or download our TinyGPT through the Hugging Face Hub`
 
 > `YOUR_USERNAME/tiny-gpt-100k` is a placeholder — replace it with your own Hugging Face username/repo. Nothing is uploaded automatically, and the repo does not exist yet.
 
@@ -214,7 +409,7 @@ python3 -m venv .venv
 - After downloading, the folder works offline like **A**.
 - This repo is a plain file upload, not a Transformers model repo — there is no `config.json` / `model.safetensors` that `from_pretrained` could load.
 
-#### B2. Run a real open model with Hugging Face Transformers
+#### 🤖 `B2. Run a real open model with Hugging Face Transformers`
 
 Our TinyGPT is not a `transformers` model, so this uses a real open model instead. A separate venv keeps the tiny project's environment clean. First run downloads a few hundred MB (SmolLM2-135M) up to ~1 GB (Qwen2.5-0.5B); CPU is fine for these small models.
 
@@ -267,7 +462,7 @@ HF_HUB_OFFLINE=1 .venv-hf/bin/python hf_chat.py
 
 (Older `huggingface_hub` versions use `.venv-hf/bin/huggingface-cli download ...`.) These are third-party models with their own licenses and behavior — read their model cards. Keep downloaded weights outside this project's tracked files.
 
-### C. Ollama
+### 🦙 `C. Ollama`
 
 Ollama installs a local server that downloads and runs GGUF models (llama.cpp under the hood). It runs real open models, not our custom TinyGPT.
 
@@ -345,198 +540,7 @@ Some GGUF repos on Hugging Face can be pulled directly with `ollama run hf.co/<u
 
 Same core loop in all three (tokenize → predict next token → repeat); they differ in scale, tokenizer, weights format and packaging.
 
-## How it works — diagrams
-
-### 1. The whole pipeline
-
-```mermaid
-flowchart LR
-    A["corpus.py<br/>12 dialogues"] --> B["tokenizer.py<br/>words and symbols → token ids"]
-    B --> C["dataset.py<br/>x, y and reply mask<br/>(12, 16) tensors"]
-    C --> D["model.py — TinyGPT<br/>98,448 parameters"]
-    D --> E["cross-entropy loss<br/>65 reply tokens per step"]
-    E --> F["backpropagation + AdamW<br/>update every parameter"]
-    F -->|repeat until early stop| D
-    D --> G["checkpoints/tinygpt_100k.pt"]
-    G --> H["talk.py / chat.py<br/>prompt in → reply out"]
-```
-
-Text becomes ids, ids become tensors, the model predicts the next token, loss measures surprise, and the optimizer nudges weights. Generation uses the trained weights to pick tokens one at a time.
-
-### 2. Model architecture (98,448 parameters)
-
-```mermaid
-flowchart TB
-    X["Input token ids<br/>(batch, 16)"] --> TE["Token embedding<br/>48 × 64 · 3,072 params"]
-    PE["Position embedding<br/>16 × 64 · 1,024 params"] --> ADD(("+"))
-    TE --> ADD
-
-    subgraph BLK["Transformer block (× 3) · 31,408 params each"]
-        direction TB
-        LN1["LayerNorm · 128 params"] --> ATT["Causal multi-head attention<br/>Q, K, V, O · 4 heads × 16 dims<br/>16,640 params"]
-        ATT --> R1(("+"))
-        R1 --> LN2["LayerNorm · 128 params"]
-        LN2 --> MLP["MLP: 64 → 112 → GELU → 64<br/>14,512 params"]
-        MLP --> R2(("+"))
-    end
-
-    ADD --> LN1
-    ADD --> R1
-    R1 --> R2
-    R2 --> LNF["Final LayerNorm · 128 params"]
-    LNF --> HEAD["Output head<br/>hidden × token-embeddingᵀ<br/>no new weights"]
-    TE -.->|tied weights| HEAD
-    HEAD --> LOGITS["Logits<br/>(batch, 16, 48)"]
-    LOGITS --> SOFT["Softmax → next-token probabilities<br/>0 to 1, sum to 1"]
-
-    classDef emb fill:#e0f2fe,stroke:#0284c7,color:#082f49
-    classDef blk fill:#ede9fe,stroke:#7c3aed,color:#2e1065
-    classDef out fill:#dcfce7,stroke:#16a34a,color:#052e16
-    class TE,PE emb
-    class ATT,MLP,LN1,LN2,R1,R2 blk
-    class HEAD,LOGITS,SOFT,LNF out
-```
-
-- Every token id picks one row of the **token embedding** table (its vector). A learned **position embedding** is added so word order is known.
-- Each block mixes information **across tokens** (attention) and then transforms it **per token** (MLP). The `+` circles are **residual connections**: the input is added back to the sublayer output, which makes training stable.
-- **Weight tying:** the output head reuses the 48 × 64 token-embedding matrix (`hidden × embeddingᵀ`), so there is no separate output matrix to pay for.
-- One token embedding table serves both as the "dictionary of meanings" at the input and as the set of candidate directions at the output.
-
-### 3. Inside attention — how tokens talk to each other
-
-```mermaid
-flowchart LR
-    X["Token vector x<br/>64 numbers"] --> Q["Q = xWq<br/>what am I looking for?"]
-    X --> K["K = xWk<br/>what do I offer?"]
-    X --> V["V = xWv<br/>what do I pass on?"]
-    Q --> S["scores = QKᵀ / 4<br/>4 heads in parallel"]
-    K --> S
-    S --> M["causal mask<br/>future positions → -∞"]
-    M --> A["softmax → attention weights<br/>0 to 1, each row sums to 1"]
-    A --> O["weights × V<br/>a blend of earlier tokens"]
-    V --> O
-    O --> P["output projection Wo<br/>→ add to residual"]
-```
-
-The **causal mask** is what makes it a language model: position `t` may attend only to positions `0..t`, never to future tokens it is supposed to predict. Multi-head attention just runs this four times in parallel with 16-number subspaces and concatenates the results.
-
-### 4. How training data is built
-
-```mermaid
-flowchart LR
-    A["Dialogue<br/>&lt;user&gt; hi &lt;assistant&gt; hello ! &lt;end&gt;"] --> B["Token ids<br/>[2, 18, 3, 16, 5, 4]"]
-    B --> C["x = tokens 0..n-2<br/>padded to 16"]
-    B --> D["y = tokens 1..n-1<br/>-100 on prompt and padding"]
-    D --> E["mask = 1 only on reply targets<br/>hello, ! and end"]
-```
-
-Worked example for the shortest dialogue:
-
-| pos | x (input) | y (target) | scored? |
-|---:|---|---|:---:|
-| 0 | `<user>` | `hi` | no |
-| 1 | `hi` | `<assistant>` | no |
-| 2 | `<assistant>` | `hello` | yes |
-| 3 | `hello` | `!` | yes |
-| 4 | `!` | `<end>` | yes |
-| 5–15 | `<pad>` | ignored | no |
-
-Across all 12 dialogues there are **65 scored reply targets** per full batch; the other targets are `-100` and ignored by cross-entropy.
-
-### 5. One training step
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant X as Batch x (12 × 16)
-    participant M as TinyGPT
-    participant L as Loss
-    participant O as AdamW
-    loop Each optimizer step (up to 100)
-        X->>M: forward pass → logits (12, 16, 48)
-        M->>L: cross-entropy on 65 reply tokens
-        L->>M: backward pass → gradients for 98,448 parameters
-        M->>O: gradients
-        O->>M: nudge weights (lr 0.003) to lower the loss
-    end
-    Note over X,O: early stop at step 100: loss 0.0049 and 12/12 exact match
-```
-
-### 6. How a prompt becomes a reply (generation loop)
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor U as You
-    participant C as talk.py / chat.py
-    participant T as Tokenizer
-    participant M as TinyGPT
-    U->>C: how are you?
-    C->>T: wrap in user/assistant markers, tokenize
-    T->>C: ids [2, 19, 11, 35, 8, 3]
-    loop Until the end token or 12 new tokens
-        C->>M: forward(ids)
-        M->>C: logits (48 numbers for the next position)
-        C->>C: softmax → pick one token (greedy or sample)
-        C->>C: append chosen token to ids
-    end
-    C->>T: detokenize reply tokens
-    T->>U: i am fine, thanks!
-```
-
-Greedy decoding always takes the highest-probability token. Temperature sampling divides logits by `temperature` before softmax and samples, which is why high temperature gives more varied — and less reliable — answers.
-
-### 7. Where the 98,448 parameters live
-
-```mermaid
-pie showData
-    title Parameter count by component
-    "Attention (Q, K, V, O)" : 49920
-    "MLP" : 43536
-    "Token embedding (tied)" : 3072
-    "Position embedding" : 1024
-    "LayerNorm" : 896
-```
-
-```text
-P = V·D + T·D + 2D + L·(4D² + 2DM + M + 9D)
-  = 48·64 + 16·64 + 2·64 + 3·(4·64² + 2·64·112 + 112 + 9·64)
-  = 98,448 parameters   (budget 100,000)
-```
-
-Most parameters are in attention and the MLP. The 11 reserved vocabulary slots cost only 704 parameters because the embedding is tied.
-
-### Shape cheat-sheet
-
-| Stage | Shape for the training batch | Meaning |
-|---|---|---|
-| Token ids `x` | `(12, 16)` | 12 dialogues, 16 positions (padded) |
-| Token + position embeddings | `(12, 16, 64)` | one 64-number vector per token |
-| Attention scores (per block) | `(12, 4, 16, 16)` | batch × 4 heads × 16 queries × 16 keys |
-| Attention weights | `(12, 4, 16, 16)` | softmax rows sum to 1, all values 0–1 |
-| Block output | `(12, 16, 64)` | same shape in and out → residuals work |
-| Logits | `(12, 16, 48)` | one score per vocabulary slot |
-| Probabilities | `(12, 16, 48)` | softmax over vocabulary, 0–1 |
-| Loss | scalar | mean over the 65 scored reply targets |
-
-### Mini glossary
-
-| Term | Plain meaning |
-|---|---|
-| Token | A piece of text with an integer id (here: a word or punctuation mark) |
-| Embedding | A learned vector of numbers representing a token |
-| Position embedding | A learned vector added to each token so the model knows where it is |
-| Attention | Mechanism where each token looks at earlier tokens and blends their information |
-| Causal mask | Hides future positions so the model cannot cheat during next-token prediction |
-| Residual connection | Adds a sublayer's input back to its output to help gradients flow |
-| LayerNorm | Normalizes each token's vector, then applies learned scale and shift |
-| Logits | Raw, unbounded scores before softmax |
-| Softmax | Turns logits into probabilities in 0–1 that sum to 1 |
-| Cross-entropy loss | `-log(probability of the correct next token)`; lower is better |
-| Parameter | A learned number stored in the model (unbounded, can be negative) |
-| Weight tying | Using the same matrix as input embedding and output head |
-
-## Result at a glance
+## 📊 `Result at a glance`
 
 | | |
 |---|---|
@@ -549,7 +553,7 @@ Most parameters are in attention and the MLP. The 11 reserved vocabulary slots c
 | Loss | 3.9208 → 0.0049 |
 | Taught dialogues | 12/12 exact match (greedy) |
 
-## Files
+## 📁 `Files`
 
 | File | What it is |
 |---|---|
@@ -565,6 +569,6 @@ Most parameters are in attention and the MLP. The 11 reserved vocabulary slots c
 | `checkpoints/tinygpt_100k.pt` | Trained weights + tokenizer + config |
 | `runs/` | Training log, evaluation log, full per-step loss history |
 
-## Honest scope
+## 🎯 `Honest scope`
 
 This is a 100K-parameter model trained on 12 sentences. It **memorizes** the taught dialogues; it does not reason or reliably generalize. Held-out probes in `report.md` show it picking taught replies for unseen word combinations. That limitation is part of the lesson — the pipeline is the same as a real GPT's, only ~1.8 million times smaller than GPT-3's 175B parameters.
